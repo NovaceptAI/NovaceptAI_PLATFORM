@@ -1,0 +1,45 @@
+# Python
+venv/
+__pycache__/
+.env
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.pytest_cache/
+
+# Node
+node_modules/
+build/
+dist/
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Environment Variables
+.env
+.env.development
+.env.production
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
