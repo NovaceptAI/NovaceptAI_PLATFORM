@@ -1,0 +1,18 @@
+[Unit]
+Description=NovaceptAI Backend Gunicorn Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend
+Environment="PATH=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/myenv/bin"
+ExecStart=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/myenv/bin/gunicorn \
+    --config /home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/gunicorn_config.py \
+    wsgi:app
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
