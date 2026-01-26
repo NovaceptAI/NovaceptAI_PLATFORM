@@ -44,3 +44,15 @@ dist/
 .idea/
 *.swp
 .DS_Store
+
+# SSL Certificates
+*.crt
+*.key
+*.pem
+*.csr
+ssl/
+Novacept_AI_Logo_Pack_FINAL/
+MULTI_DOMAIN_SETUP.md
+
+Novacept_AI_Logo_Pack_FINAL/
+MULTI_DOMAIN_SETUP.md
