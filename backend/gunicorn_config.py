@@ -5,7 +5,7 @@ bind = "0.0.0.0:5000"
 backlog = 2048
 
 # Worker processes
-workers = 4
+workers = 2  # Reduced from 4 to save memory
 worker_class = "sync"
 worker_connections = 1000
 timeout = 30

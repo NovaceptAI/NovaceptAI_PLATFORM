@@ -1,0 +1,22 @@
+.what-you-can-do {
+    background-color: var(--color-bg-primary);
+}
+
+.content-block {
+    max-width: 800px;
+    margin: var(--space-2xl) auto 0;
+    text-align: center;
+}
+
+.lead-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+    .lead-text {
+        font-size: 16px;
+    }
+}

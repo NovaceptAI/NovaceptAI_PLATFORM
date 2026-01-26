@@ -1,0 +1,78 @@
+.why-novacept {
+    background-color: var(--color-bg-primary);
+}
+
+.philosophy-content {
+    max-width: 800px;
+    margin: var(--space-3xl) auto 0;
+    text-align: center;
+}
+
+.lead-text {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2xl);
+    font-weight: 500;
+}
+
+.philosophy-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+    .lead-text {
+        font-size: 18px;
+    }
+
+    .philosophy-text {
+        font-size: 16px;
+    }
+}
+
+.value-props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    margin-top: var(--space-3xl);
+}
+
+.value-prop {
+    text-align: center;
+    padding: var(--space-lg) 0;
+}
+
+.value-icon {
+    color: var(--color-text-secondary);
+    margin: 0 auto var(--space-md);
+    width: 56px;
+    height: 56px;
+}
+
+.value-prop h3 {
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+    font-size: 22px;
+}
+
+.value-prop p {
+    color: var(--color-text-secondary);
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    .value-props-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .value-props-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-2xl);
+    }
+}

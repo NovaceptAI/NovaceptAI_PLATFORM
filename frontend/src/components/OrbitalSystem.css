@@ -1,0 +1,12 @@
+.orbital-system-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .orbital-system-canvas {
+        display: none;
+    }
+}
