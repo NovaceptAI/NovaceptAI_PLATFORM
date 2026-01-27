@@ -18,6 +18,61 @@
     font-style: italic;
 }
 
+.flow-field {
+    margin-top: var(--space-3xl);
+    width: 100%;
+    height: 420px;
+    border-radius: 24px;
+    border: 1px solid rgba(196, 181, 214, 0.16);
+    background: rgba(196, 181, 214, 0.03);
+    overflow: hidden;
+}
+
+.flow-field canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.flow-labels {
+    margin-top: var(--space-xl);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.flow-labels-top {
+    display: none;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    justify-content: center;
+    gap: var(--space-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.flow-label {
+    opacity: 0.6;
+    transition: opacity 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.flow-label.active {
+    opacity: 1;
+    color: rgba(196, 181, 214, 0.98);
+    text-shadow: 0 0 12px rgba(196, 181, 214, 0.55);
+}
+
+.how-it-works.is-powered .flow-field {
+    border-color: rgba(196, 181, 214, 0.65);
+    box-shadow:
+        0 0 24px rgba(196, 181, 214, 0.4),
+        0 0 48px rgba(196, 181, 214, 0.2);
+}
+
 .timeline {
     position: relative;
     margin-top: var(--space-3xl);
@@ -84,6 +139,24 @@
 }
 
 @media (max-width: 768px) {
+    .flow-field {
+        height: 320px;
+    }
+
+    .flow-labels {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: var(--space-sm);
+    }
+
+    .flow-labels-top {
+        display: flex;
+    }
+
+    .flow-labels .flow-label:nth-child(-n+2) {
+        display: none;
+    }
+
     .timeline {
         padding-left: var(--space-md);
     }

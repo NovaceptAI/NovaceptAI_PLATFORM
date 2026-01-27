@@ -1,5 +1,21 @@
 .what-you-can-do {
-    background-color: var(--color-bg-primary);
+    background-color: transparent;
+    position: relative;
+    z-index: 2;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.what-you-can-do .container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.what-you-can-do .section-header h2,
+.what-you-can-do .section-header p {
+    margin-bottom: var(--space-lg);
 }
 
 .content-block {
@@ -13,6 +29,42 @@
     line-height: 1.8;
     color: var(--color-text-secondary);
     margin-bottom: var(--space-lg);
+}
+
+.principles {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-lg);
+}
+
+.principle {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(196, 181, 214, 0.25);
+    background: rgba(196, 181, 214, 0.06);
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+.why-block {
+    margin-top: var(--space-3xl);
+    text-align: center;
+}
+
+.why-block h3 {
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.why-line {
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 @media (max-width: 768px) {

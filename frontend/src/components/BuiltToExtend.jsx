@@ -19,11 +19,14 @@ const BuiltToExtend = () => {
 
                 <div className="future-content">
                     <p className="future-intro">Future platforms may apply the same system to:</p>
-                    <ul className="future-domains">
+                    <div className="domain-grid">
                         {futureDomains.map((domain, index) => (
-                            <li key={index}>{domain}</li>
+                            <div key={index} className="domain-card">
+                                <span className="domain-dot"></span>
+                                <span className="domain-name">{domain}</span>
+                            </div>
                         ))}
-                    </ul>
+                    </div>
                     <div className="extend-statement">
                         <p className="statement-line">The architecture remains constant.</p>
                         <p className="statement-line">The application evolves.</p>

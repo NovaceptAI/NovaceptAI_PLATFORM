@@ -1,6 +1,7 @@
 .landing-page {
     width: 100%;
     overflow-x: hidden;
+    overflow-y: visible;
 }
 
 /* Scroll Animation Base State */

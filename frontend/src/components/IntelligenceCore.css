@@ -1,0 +1,203 @@
+/* Intelligence Core Container - Fixed in center like mont-fort */
+.intelligence-core-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+.intelligence-core {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+
+body.ai-engines-active .intelligence-core,
+body.how-it-works-active .intelligence-core,
+body.built-to-extend-active .intelligence-core {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* Core sphere - the central element */
+.core-sphere {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(196, 181, 214, 0.4),
+        rgba(196, 181, 214, 0.2)
+    );
+    border: 2px solid rgba(196, 181, 214, 0.6);
+    box-shadow: 
+        0 0 60px rgba(196, 181, 214, 0.4),
+        0 0 30px rgba(196, 181, 214, 0.3),
+        inset 0 0 30px rgba(196, 181, 214, 0.2);
+    z-index: 10;
+    animation: core-twinkle 3s ease-in-out infinite;
+}
+
+.core-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(196, 181, 214, 0.6),
+        transparent
+    );
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes core-twinkle {
+    0%, 100% { 
+        box-shadow: 
+            0 0 60px rgba(196, 181, 214, 0.4),
+            0 0 30px rgba(196, 181, 214, 0.3),
+            inset 0 0 30px rgba(196, 181, 214, 0.2);
+        border-color: rgba(196, 181, 214, 0.6);
+    }
+    50% { 
+        box-shadow: 
+            0 0 80px rgba(196, 181, 214, 0.6),
+            0 0 40px rgba(196, 181, 214, 0.5),
+            inset 0 0 40px rgba(196, 181, 214, 0.3);
+        border-color: rgba(196, 181, 214, 0.9);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 0.7; 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1.15); 
+    }
+}
+
+/* Orbital rings */
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(196, 181, 214, 0.5);
+    box-shadow: 0 0 10px rgba(196, 181, 214, 0.2);
+    transition: all 0.008s ease-out;
+}
+
+.orbit-1 {
+    width: 240px;
+    height: 240px;
+    animation: rotate-slow 30s linear infinite;
+}
+
+.orbit-2 {
+    width: 320px;
+    height: 320px;
+    animation: rotate-slow 40s linear infinite reverse;
+}
+
+.orbit-3 {
+    width: 400px;
+    height: 400px;
+    animation: rotate-slow 50s linear infinite;
+}
+
+.orbit-4 {
+    width: 480px;
+    height: 480px;
+    animation: rotate-slow 60s linear infinite reverse;
+}
+
+@keyframes rotate-slow {
+    from { 
+        transform: translate(-50%, -50%) rotate(0deg); 
+    }
+    to { 
+        transform: translate(-50%, -50%) rotate(360deg); 
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .intelligence-core {
+        width: 500px;
+        height: 500px;
+    }
+    
+    .core-sphere {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .orbit-1 { width: 200px; height: 200px; }
+    .orbit-2 { width: 270px; height: 270px; }
+    .orbit-3 { width: 340px; height: 340px; }
+    .orbit-4 { width: 410px; height: 410px; }
+}
+
+@media (max-width: 768px) {
+    .intelligence-core {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .core-sphere {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .orbit-1 { width: 120px; height: 120px; }
+    .orbit-2 { width: 160px; height: 160px; }
+    .orbit-3 { width: 200px; height: 200px; }
+    .orbit-4 { display: none; } /* Hide 4th ring on mobile */
+}
+
+@media (max-width: 480px) {
+    .intelligence-core {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .core-sphere {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .orbit-1 { width: 100px; height: 100px; }
+    .orbit-2 { width: 130px; height: 130px; }
+    .orbit-3 { width: 160px; height: 160px; }
+    .orbit-4 { display: none; } /* Hide 4th ring on mobile */
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .orbit-ring {
+        animation: none;
+    }
+    
+    .core-glow {
+        animation: none;
+    }
+}

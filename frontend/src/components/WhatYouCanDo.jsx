@@ -7,17 +7,21 @@ const WhatYouCanDo = () => {
             <div className="container">
                 <div className="section-header">
                     <h2>What We're Building</h2>
-                    <p className="text-large">Novacept AI builds intelligence platforms for real-life decision making — powered by a shared system of AI engines.</p>
+                    <p className="text-large">Intelligence platforms for real decisions — powered by a shared system of AI engines.</p>
                 </div>
 
                 <div className="content-block">
-                    <p className="lead-text">
-                        We don't build chatbots or AI demos.<br/>
-                        We build systems that understand context, reason through complexity, and improve through feedback — across domains.
-                    </p>
-                    <p className="lead-text">
-                        Our focus is not automation for its own sake, but intelligence that works reliably in the real world.
-                    </p>
+                    <div className="principles">
+                        <span className="principle">Context-aware</span>
+                        <span className="principle">Reasoning-first</span>
+                        <span className="principle">Feedback-driven</span>
+                    </div>
+                </div>
+
+                <div className="why-block">
+                    <h3>Why We Build This Way</h3>
+                    <p className="why-line">Most AI systems optimize for output.</p>
+                    <p className="why-line">We optimize for understanding, continuity, and trust.</p>
                 </div>
             </div>
         </section>

@@ -1,11 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
 import WhatYouCanDo from './WhatYouCanDo';
-import FeaturedTools from './FeaturedTools';
 import AIEngines from './AIEngines';
-import HowItWorks from './HowItWorks';
-import WhyNovacept from './WhyNovacept';
+const HowItWorks = React.lazy(() => import('./HowItWorks'));
 import BuiltToExtend from './BuiltToExtend';
 import ClosingCTA from './ClosingCTA';
 import Footer from './Footer';
@@ -39,10 +37,10 @@ const LandingPage = () => {
             <Navbar />
             <Hero />
             <WhatYouCanDo />
-            <FeaturedTools />
             <AIEngines />
-            <HowItWorks />
-            <WhyNovacept />
+            <Suspense fallback={null}>
+                <HowItWorks />
+            </Suspense>
             <BuiltToExtend />
             <ClosingCTA />
             <Footer />

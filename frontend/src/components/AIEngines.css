@@ -27,23 +27,33 @@
 
 .engines-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-md);
     max-width: 1400px;
     margin: 0 auto;
 }
 
 .engine-card {
+    position: relative;
     padding: var(--space-lg);
-    min-height: 200px;
+    min-height: 260px;
     display: flex;
     flex-direction: column;
     border-radius: var(--radius-lg);
     transition: all 0.3s ease;
+    z-index: 3;
 }
 
 .engine-card:hover {
     transform: translateY(-4px);
+}
+
+.ai-engines.is-powered .engine-card {
+    border-color: rgba(196, 181, 214, 0.6);
+    box-shadow:
+        0 0 18px rgba(196, 181, 214, 0.25),
+        0 0 34px rgba(196, 181, 214, 0.12);
+    background: rgba(196, 181, 214, 0.06);
 }
 
 .engine-card h3 {
@@ -57,6 +67,21 @@
     color: var(--color-text-secondary);
     flex-grow: 1;
     font-size: 15px;
+    line-height: 1.6;
+}
+
+.engine-detail {
+    margin-top: var(--space-xs);
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.engine-points {
+    margin: var(--space-sm) 0 0;
+    padding-left: 16px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
     line-height: 1.6;
 }
 
