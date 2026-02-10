@@ -1,9 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
+
+const navItems = [
+    { label: 'Engines', path: '/engines' },
+    { label: 'Platforms', path: '/platforms' },
+    { label: 'Services', path: '/services' },
+    { label: 'Research', path: '/research' },
+    { label: 'About', path: '/about' },
+];
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const location = useLocation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -13,6 +23,11 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // Close mobile menu on route change
+    useEffect(() => {
+        setMobileMenuOpen(false);
+    }, [location.pathname]);
+
     const toggleMobileMenu = () => {
         setMobileMenuOpen(!mobileMenuOpen);
     };
@@ -20,20 +35,27 @@ const Navbar = () => {
     return (
         <nav className={`navbar-floating ${scrolled ? 'scrolled' : ''}`}>
             <div className="navbar-pill">
-                <a href="#home" className="navbar-logo">
+                <Link to="/" className="navbar-logo">
                     <img src="/novacept_icon_transparent.png" alt="Novacept AI" />
-                </a>
+                </Link>
 
                 <div className={`navbar-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-                    <a href="#products">Products</a>
-                    <a href="#services">Services</a>
-                    <a href="#tools">Tools</a>
-                    <a href="#about">About Us</a>
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.path}
+                            to={item.path}
+                            className={location.pathname === item.path ? 'is-active' : ''}
+                        >
+                            {item.label}
+                        </Link>
+                    ))}
+                    {/* CTA visible inside mobile menu */}
+                    <Link to="/launch" className="navbar-cta-mobile">Launch</Link>
                 </div>
 
-                <a href="#platform" className="navbar-cta">Launch Platform</a>
+                <Link to="/launch" className="navbar-cta">Launch</Link>
 
-                <button className="navbar-hamburger" onClick={toggleMobileMenu}>
+                <button className="navbar-hamburger" onClick={toggleMobileMenu} aria-label="Menu">
                     <span></span>
                     <span></span>
                     <span></span>

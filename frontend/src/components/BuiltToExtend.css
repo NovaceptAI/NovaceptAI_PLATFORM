@@ -1,5 +1,23 @@
 .built-to-extend {
     background-color: var(--color-bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.built-to-extend::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 14, 20, 0.55);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.built-to-extend .container {
+    position: relative;
+    z-index: 1;
 }
 
 .future-content {

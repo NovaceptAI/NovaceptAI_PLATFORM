@@ -10,7 +10,7 @@ const IntelligenceCore = () => {
 
             // Get all sections
             const heroSection = document.querySelector('.hero-section');
-            const section2 = document.querySelector('.what-you-can-do');
+            const section2 = document.querySelector('.novalab-stack');
 
             if (!heroSection || !section2) return;
 

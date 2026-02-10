@@ -78,6 +78,11 @@
     background: rgba(255, 255, 255, 0.05);
 }
 
+.navbar-links a.is-active {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
 /* CTA Button */
 .navbar-cta {
     padding: var(--space-xs) var(--space-lg);
@@ -95,6 +100,11 @@
 .navbar-cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Hide mobile CTA on desktop */
+.navbar-cta-mobile {
+    display: none;
 }
 
 /* Hamburger Menu */
@@ -166,6 +176,20 @@
 
     .navbar-cta {
         display: none;
+    }
+
+    .navbar-cta-mobile {
+        display: block;
+        width: 100%;
+        padding: var(--space-md);
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+        background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+        border-radius: 16px;
+        text-decoration: none;
+        margin-top: var(--space-xs);
     }
 
     .navbar-links.mobile-open::after {

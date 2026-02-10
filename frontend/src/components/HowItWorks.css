@@ -1,5 +1,18 @@
 .how-it-works {
     background-color: var(--color-bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.how-it-works::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 14, 20, 0.55);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 0;
+    pointer-events: none;
 }
 
 .flow-sequence {
@@ -26,6 +39,12 @@
     border: 1px solid rgba(196, 181, 214, 0.16);
     background: rgba(196, 181, 214, 0.03);
     overflow: hidden;
+    position: relative;
+}
+
+.how-it-works .container {
+    position: relative;
+    z-index: 1;
 }
 
 .flow-field canvas {
@@ -45,15 +64,6 @@
     color: var(--color-text-secondary);
 }
 
-.flow-labels-top {
-    display: none;
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-lg);
-    justify-content: center;
-    gap: var(--space-lg);
-    position: relative;
-    z-index: 2;
-}
 
 .flow-label {
     opacity: 0.6;
@@ -144,17 +154,24 @@
     }
 
     .flow-labels {
-        flex-wrap: wrap;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
         row-gap: var(--space-sm);
+        column-gap: var(--space-sm);
+        justify-items: center;
     }
 
-    .flow-labels-top {
-        display: flex;
+    .flow-labels .flow-label:nth-child(1),
+    .flow-labels .flow-label:nth-child(2) {
+        grid-column: span 3;
+        text-align: center;
     }
 
-    .flow-labels .flow-label:nth-child(-n+2) {
-        display: none;
+    .flow-labels .flow-label:nth-child(3),
+    .flow-labels .flow-label:nth-child(4),
+    .flow-labels .flow-label:nth-child(5) {
+        grid-column: span 2;
+        text-align: center;
     }
 
     .timeline {

@@ -10,7 +10,7 @@
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     overflow: visible;
 }
 
@@ -20,12 +20,11 @@
     height: 600px;
 }
 
-body.ai-engines-active .intelligence-core,
-body.how-it-works-active .intelligence-core,
-body.built-to-extend-active .intelligence-core {
-    opacity: 0;
-    transition: opacity 0.6s ease;
+body.ai-engines-active .intelligence-core-wrapper {
+    z-index: 5;
+    opacity: 1;
 }
+
 
 /* Core sphere - the central element */
 .core-sphere {
@@ -158,6 +157,10 @@ body.built-to-extend-active .intelligence-core {
 }
 
 @media (max-width: 768px) {
+    .intelligence-core-wrapper {
+        top: 35%;
+    }
+
     .intelligence-core {
         width: 280px;
         height: 280px;
@@ -175,6 +178,10 @@ body.built-to-extend-active .intelligence-core {
 }
 
 @media (max-width: 480px) {
+    .intelligence-core-wrapper {
+        top: 50%;
+    }
+
     .intelligence-core {
         width: 220px;
         height: 220px;

@@ -1,37 +1,71 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './AIEngines.css';
 
-const engines = [
+const sharedCognitiveFramework = [
+    { name: 'Context' },
+    { name: 'Knowledge' },
+    { name: 'Reasoning' },
+    { name: 'Orchestration' },
+    { name: 'Learning' }
+];
+
+const domainEngines = [
     {
-        title: 'Context Engine',
-        description: 'Understands the situation and history',
-        detail: 'Builds a living map of goals, constraints, and evolving context.'
+        name: 'ATOM',
+        title: 'Research & Knowledge Intelligence',
+        description: 'Structures unstructured information into evidence, timelines, and connected concepts for deep research.',
+        color: '#8B9CFF',
+        icon: '🔬'
     },
     {
-        title: 'Knowledge Engine',
-        description: 'Retrieves relevant information when needed',
-        detail: 'Finds the right sources at the right time, with provenance.'
+        name: 'AURUM',
+        title: 'Financial & Decision Intelligence',
+        description: 'Models scenarios, constraints, and trade-offs to support decisions under uncertainty.',
+        color: '#FFD166',
+        icon: '💰'
     },
     {
-        title: 'Reasoning Engine',
-        description: 'Interprets complexity and trade-offs',
-        detail: 'Tests hypotheses, weighs options, and explains the why.'
+        name: 'VITA',
+        title: 'Biological & Health Intelligence',
+        description: 'Applies safety-first reasoning to biological systems using causal and ethical constraints.',
+        color: '#06FFA5',
+        icon: '🧬'
     },
     {
-        title: 'Orchestration Engine',
-        description: 'Turns insight into action',
-        detail: 'Coordinates tools, tasks, and workflows across systems.'
+        name: 'NUTRA',
+        title: 'Nutrition & Food Systems Intelligence',
+        description: 'Evaluates ingredients, nutrients, and safety constraints to model balanced nutrition over time.',
+        color: '#FF9B71',
+        icon: '🥗'
     },
     {
-        title: 'Learning Engine',
-        description: 'Adapts based on outcomes and feedback',
-        detail: 'Improves continuously through outcomes and user signals.'
+        name: 'MOTUS',
+        title: 'Performance & Movement Intelligence',
+        description: 'Models physical load, recovery, and progression to reason about performance over time.',
+        color: '#FF6B9D',
+        icon: '⚡'
+    },
+    {
+        name: 'LOGOS',
+        title: 'Reasoning & Ethics Intelligence',
+        description: 'Governs explanation depth, ethical boundaries, and responsible reasoning behavior.',
+        color: '#C4B5D6',
+        icon: '🧠'
+    },
+    {
+        name: 'NEXUS',
+        title: 'Orchestration & Context Intelligence',
+        description: 'Coordinates context, memory, and tasks across engines to maintain coherent system behavior.',
+        color: '#A0D2FF',
+        icon: '🔗'
     }
 ];
+
 
 const AIEngines = () => {
     const sectionRef = useRef(null);
     const [isPowered, setIsPowered] = useState(false);
+    const [flippedCards, setFlippedCards] = useState(new Set());
 
     useEffect(() => {
         const updatePowerState = () => {
@@ -59,6 +93,25 @@ const AIEngines = () => {
         };
     }, []);
 
+    const handleEngineClick = (engineName, index, event) => {
+        const isMobile = window.innerWidth <= 768;
+        
+        if (isMobile) {
+            // On mobile: first click flips, second click (when flipped) navigates
+            if (!flippedCards.has(index)) {
+                event.preventDefault();
+                // Close all other cards and open only this one
+                setFlippedCards(new Set([index]));
+            } else {
+                // Card is already flipped, navigate to engine page
+                window.location.href = `/engines/${engineName.toLowerCase()}`;
+            }
+        } else {
+            // On desktop: hover flips, click navigates
+            window.location.href = `/engines/${engineName.toLowerCase()}`;
+        }
+    };
+
     return (
         <section
             className={`ai-engines section ${isPowered ? 'is-powered' : ''}`}
@@ -67,22 +120,56 @@ const AIEngines = () => {
         >
             <div className="container">
                 <div className="section-header">
-                    <h2>Five AI Engines</h2>
-                    <p className="text-large">All Novacept platforms are powered by the same underlying intelligence architecture — a set of specialized AI engines that work together.</p>
-                    <p className="engines-intro">Each engine is responsible for a core aspect of intelligence:</p>
+                    <h2>NovaLab Intelligence Architecture</h2>
+                    <p className="text-large">A shared cognitive framework + domain engines built on top.</p>
                 </div>
 
-                <div className="engines-grid stagger-children">
-                    {engines.map((engine, index) => (
-                        <div key={index} className="engine-card card">
-                            <h3>{engine.title}</h3>
-                            <p className="text-small">{engine.description}</p>
-                            <p className="engine-detail">{engine.detail}</p>
-                        </div>
-                    ))}
+                {/* Shared Cognitive Framework */}
+                <div className="framework-section">
+                    <h3 className="subsection-title">Shared Cognitive Framework</h3>
+                    <div className="framework-grid">
+                        {sharedCognitiveFramework.map((item, index) => (
+                            <div key={index} className="framework-chip">
+                                {item.name}
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
-                {/* <p className="architecture-note">This architecture allows intelligence to remain consistent, explainable, and reusable across platforms.</p> */}
+                {/* Domain Engines */}
+                <div className="engines-section">
+                    <h3 className="subsection-title">Domain Engines</h3>
+                    <div className="engines-orbital">
+                        {domainEngines.map((engine, index) => (
+                            <div 
+                                key={index} 
+                                className={`engine-hex ${flippedCards.has(index) ? 'is-flipped' : ''}`}
+                                onClick={(e) => handleEngineClick(engine.name, index, e)}
+                                style={{
+                                    '--engine-color': engine.color,
+                                    '--engine-delay': `${index * 0.1}s`
+                                }}
+                            >
+                                <div className="hex-inner">
+                                    <div className="hex-front" data-title={engine.title}>
+                                        <div className="engine-icon">{engine.icon}</div>
+                                        <div className="engine-name">{engine.name}</div>
+                                        <div className="engine-hover-indicator">→</div>
+                                    </div>
+                                    <div className="hex-back">
+                                        <h4 className="engine-title">{engine.title}</h4>
+                                        <p className="engine-description">{engine.description}</p>
+                                        <button className="engine-go-btn">Go →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <p className="architecture-note">
+                    Every engine uses the same framework, but applies domain-specific constraints and evaluation logic.
+                </p>
             </div>
         </section>
     );

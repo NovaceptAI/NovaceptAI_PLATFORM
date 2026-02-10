@@ -218,6 +218,12 @@ const HowItWorks = () => {
             const inView = rect.top <= center && rect.bottom >= center;
             setIsPowered(inView);
 
+            if (inView) {
+                document.body.classList.add('how-it-works-active');
+            } else {
+                document.body.classList.remove('how-it-works-active');
+            }
+
         };
 
         window.addEventListener('scroll', updatePowerState, { passive: true });
@@ -227,6 +233,7 @@ const HowItWorks = () => {
         return () => {
             window.removeEventListener('scroll', updatePowerState);
             window.removeEventListener('resize', updatePowerState);
+            document.body.classList.remove('how-it-works-active');
         };
     }, []);
 
@@ -248,16 +255,6 @@ const HowItWorks = () => {
                 <div className="section-header">
                     <h2>How Intelligence Flows</h2>
                     <p className="text-large">Across all platforms, intelligence follows the same lifecycle:</p>
-                </div>
-                <div className="flow-labels flow-labels-top">
-                    {steps.slice(0, 2).map((step, index) => (
-                        <span
-                            key={step.title}
-                            className={`flow-label ${Math.round(loopProgress * 4) === index ? 'active' : ''}`}
-                        >
-                            {step.title}
-                        </span>
-                    ))}
                 </div>
                 <div className="flow-field">
                     <Canvas

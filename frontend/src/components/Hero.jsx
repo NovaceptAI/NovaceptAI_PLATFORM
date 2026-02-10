@@ -26,7 +26,10 @@ const Hero = () => {
 
                     <div className="hero-bottom animate-in">
                         <p className="hero-subheadline text-large">
-                            An AI-powered research and learning platform that adapts to how you think, organize, and create.
+                            An intelligence ecosystem for building, reasoning, and creating across domains.
+                        </p>
+                        <p className="hero-sub-subline">
+                            Powered by NovaLab — our domain-agnostic intelligence operating system.
                         </p>
                         <div className="hero-ctas">
                             <a href="#platform" className="btn btn-primary">Launch Platform</a>
