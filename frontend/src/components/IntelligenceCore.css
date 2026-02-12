@@ -1,210 +1,250 @@
-/* Intelligence Core Container - Fixed in center like mont-fort */
+/* ============================================
+   Intelligence Core – Orbit in Hero → Free-flowing ball
+   ============================================ */
+
+/* Wrapper: positioned at (0,0), moved via translate3d in JS */
 .intelligence-core-wrapper {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
+    top: 0;
+    left: 0;
     z-index: 2;
-    overflow: visible;
+    pointer-events: none;
+    will-change: transform;
 }
 
+/* ---- Orbit rings container ---- */
+.orbit-rings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: center center;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity 0.08s ease-out;
+}
+
+.orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 214, 0.25);
+    box-shadow: none;
+    /* center each ring on the wrapper origin (0,0) */
+    top: 50%;
+    left: 50%;
+    opacity: 0.3;
+}
+
+.orbit-1 {
+    width: 160px;
+    height: 160px;
+    margin-left: -80px;
+    margin-top: -80px;
+    animation: orbit-spin 28s linear infinite;
+    opacity: 0.15;
+}
+
+.orbit-2 {
+    width: 240px;
+    height: 240px;
+    margin-left: -120px;
+    margin-top: -120px;
+    animation: orbit-spin 38s linear infinite reverse;
+    opacity: 0.2;
+}
+
+.orbit-3 {
+    width: 320px;
+    height: 320px;
+    margin-left: -160px;
+    margin-top: -160px;
+    animation: orbit-spin 48s linear infinite;
+    opacity: 0.25;
+}
+
+.orbit-4 {
+    width: 400px;
+    height: 400px;
+    margin-left: -200px;
+    margin-top: -200px;
+    animation: orbit-spin 58s linear infinite reverse;
+    opacity: 0.3;
+}
+
+@keyframes orbit-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ---- Ball container ---- */
 .intelligence-core {
     position: relative;
-    width: 600px;
-    height: 600px;
-}
-
-body.ai-engines-active .intelligence-core-wrapper {
-    z-index: 5;
-    opacity: 1;
-}
-
-
-/* Core sphere - the central element */
-.core-sphere {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    width: 60px;
+    height: 60px;
     transform: translate(-50%, -50%);
-    width: 120px;
-    height: 120px;
+    pointer-events: all;
+    cursor: pointer;
+}
+
+/* Core sphere */
+.core-sphere {
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     background: radial-gradient(
-        circle at 30% 30%,
-        rgba(196, 181, 214, 0.4),
-        rgba(196, 181, 214, 0.2)
+        circle at 35% 35%,
+        rgba(196, 181, 214, 0.5),
+        rgba(196, 181, 214, 0.2) 60%,
+        rgba(10, 10, 26, 0.6)
     );
-    border: 2px solid rgba(196, 181, 214, 0.6);
-    box-shadow: 
-        0 0 60px rgba(196, 181, 214, 0.4),
-        0 0 30px rgba(196, 181, 214, 0.3),
-        inset 0 0 30px rgba(196, 181, 214, 0.2);
-    z-index: 10;
-    animation: core-twinkle 3s ease-in-out infinite;
+    border: 1.5px solid rgba(196, 181, 214, 0.5);
+    box-shadow:
+        0 0 30px rgba(196, 181, 214, 0.35),
+        0 0 15px rgba(196, 181, 214, 0.25),
+        inset 0 0 15px rgba(196, 181, 214, 0.15);
+    animation: core-breathe 3s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.intelligence-core:hover .core-sphere {
+    transform: scale(1.18);
+    box-shadow:
+        0 0 50px rgba(196, 181, 214, 0.55),
+        0 0 28px rgba(196, 181, 214, 0.4),
+        inset 0 0 22px rgba(196, 181, 214, 0.25);
+}
+
+/* Inner glow */
 .core-glow {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 80%;
-    height: 80%;
+    width: 75%;
+    height: 75%;
     border-radius: 50%;
     background: radial-gradient(
         circle,
-        rgba(196, 181, 214, 0.6),
+        rgba(196, 181, 214, 0.55),
         transparent
     );
-    animation: pulse 2s ease-in-out infinite;
+    animation: core-pulse 2s ease-in-out infinite;
 }
 
-@keyframes core-twinkle {
-    0%, 100% { 
-        box-shadow: 
-            0 0 60px rgba(196, 181, 214, 0.4),
-            0 0 30px rgba(196, 181, 214, 0.3),
-            inset 0 0 30px rgba(196, 181, 214, 0.2);
-        border-color: rgba(196, 181, 214, 0.6);
-    }
-    50% { 
-        box-shadow: 
-            0 0 80px rgba(196, 181, 214, 0.6),
-            0 0 40px rgba(196, 181, 214, 0.5),
-            inset 0 0 40px rgba(196, 181, 214, 0.3);
-        border-color: rgba(196, 181, 214, 0.9);
-    }
-}
-
-@keyframes pulse {
-    0%, 100% { 
-        opacity: 0.7; 
-        transform: translate(-50%, -50%) scale(1); 
-    }
-    50% { 
-        opacity: 1; 
-        transform: translate(-50%, -50%) scale(1.15); 
-    }
-}
-
-/* Orbital rings */
-.orbit-ring {
+/* ---- Tooltip speech bubble ---- */
+.core-tooltip {
     position: absolute;
-    top: 50%;
+    top: -38px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border: 2px solid rgba(196, 181, 214, 0.5);
-    box-shadow: 0 0 10px rgba(196, 181, 214, 0.2);
-    transition: all 0.008s ease-out;
+    transform: translateX(-50%) scale(0.6);
+    background: rgba(196, 181, 214, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(196, 181, 214, 0.3);
+    border-radius: 18px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(196, 181, 214, 0.9);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.orbit-1 {
-    width: 240px;
-    height: 240px;
-    animation: rotate-slow 30s linear infinite;
+.core-tooltip.visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
 }
 
-.orbit-2 {
-    width: 320px;
-    height: 320px;
-    animation: rotate-slow 40s linear infinite reverse;
+/* Tooltip arrow */
+.core-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: rgba(196, 181, 214, 0.12);
+    border-right: 1px solid rgba(196, 181, 214, 0.3);
+    border-bottom: 1px solid rgba(196, 181, 214, 0.3);
 }
 
-.orbit-3 {
-    width: 400px;
-    height: 400px;
-    animation: rotate-slow 50s linear infinite;
-}
-
-.orbit-4 {
-    width: 480px;
-    height: 480px;
-    animation: rotate-slow 60s linear infinite reverse;
-}
-
-@keyframes rotate-slow {
-    from { 
-        transform: translate(-50%, -50%) rotate(0deg); 
+/* ---- Animations ---- */
+@keyframes core-breathe {
+    0%, 100% {
+        box-shadow:
+            0 0 30px rgba(196, 181, 214, 0.35),
+            0 0 15px rgba(196, 181, 214, 0.25),
+            inset 0 0 15px rgba(196, 181, 214, 0.15);
+        border-color: rgba(196, 181, 214, 0.5);
     }
-    to { 
-        transform: translate(-50%, -50%) rotate(360deg); 
+    50% {
+        box-shadow:
+            0 0 42px rgba(196, 181, 214, 0.5),
+            0 0 22px rgba(196, 181, 214, 0.4),
+            inset 0 0 20px rgba(196, 181, 214, 0.25);
+        border-color: rgba(196, 181, 214, 0.8);
     }
 }
 
-/* Responsive */
+@keyframes core-pulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+/* ---- Responsive ---- */
 @media (max-width: 1024px) {
-    .intelligence-core {
-        width: 500px;
-        height: 500px;
-    }
-    
-    .core-sphere {
-        width: 100px;
-        height: 100px;
-    }
-    
-    .orbit-1 { width: 200px; height: 200px; }
-    .orbit-2 { width: 270px; height: 270px; }
-    .orbit-3 { width: 340px; height: 340px; }
-    .orbit-4 { width: 410px; height: 410px; }
+    .orbit-1 { width: 130px; height: 130px; margin-left: -65px; margin-top: -65px; }
+    .orbit-2 { width: 200px; height: 200px; margin-left: -100px; margin-top: -100px; }
+    .orbit-3 { width: 270px; height: 270px; margin-left: -135px; margin-top: -135px; }
+    .orbit-4 { width: 340px; height: 340px; margin-left: -170px; margin-top: -170px; }
 }
 
 @media (max-width: 768px) {
-    .intelligence-core-wrapper {
-        top: 35%;
-    }
-
     .intelligence-core {
-        width: 280px;
-        height: 280px;
-    }
-    
-    .core-sphere {
-        width: 60px;
-        height: 60px;
-    }
-    
-    .orbit-1 { width: 120px; height: 120px; }
-    .orbit-2 { width: 160px; height: 160px; }
-    .orbit-3 { width: 200px; height: 200px; }
-    .orbit-4 { display: none; } /* Hide 4th ring on mobile */
-}
-
-@media (max-width: 480px) {
-    .intelligence-core-wrapper {
-        top: 50%;
-    }
-
-    .intelligence-core {
-        width: 220px;
-        height: 220px;
-    }
-    
-    .core-sphere {
         width: 50px;
         height: 50px;
     }
-    
-    .orbit-1 { width: 100px; height: 100px; }
-    .orbit-2 { width: 130px; height: 130px; }
-    .orbit-3 { width: 160px; height: 160px; }
-    .orbit-4 { display: none; } /* Hide 4th ring on mobile */
+    .orbit-1 { width: 120px; height: 120px; margin-left: -60px; margin-top: -60px; }
+    .orbit-2 { width: 180px; height: 180px; margin-left: -90px; margin-top: -90px; }
+    .orbit-3 { width: 240px; height: 240px; margin-left: -120px; margin-top: -120px; }
+    .orbit-4 { width: 300px; height: 300px; margin-left: -150px; margin-top: -150px; }
+    .core-tooltip {
+        top: -34px;
+        font-size: 11px;
+        padding: 4px 12px;
+    }
 }
 
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-    .orbit-ring {
-        animation: none;
+@media (max-width: 480px) {
+    .intelligence-core {
+        width: 44px;
+        height: 44px;
     }
-    
-    .core-glow {
+    .orbit-1 { width: 100px; height: 100px; margin-left: -50px; margin-top: -50px; }
+    .orbit-2 { width: 150px; height: 150px; margin-left: -75px; margin-top: -75px; }
+    .orbit-3 { width: 200px; height: 200px; margin-left: -100px; margin-top: -100px; }
+    .orbit-4 { width: 250px; height: 250px; margin-left: -125px; margin-top: -125px; }
+    .core-tooltip {
+        top: -32px;
+        font-size: 10px;
+        padding: 4px 10px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .core-sphere,
+    .core-glow,
+    .orbit-ring {
         animation: none;
     }
 }

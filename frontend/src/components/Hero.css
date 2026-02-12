@@ -86,106 +86,6 @@
     flex-wrap: wrap;
 }
 
-/* AI Visualization */
-.hero-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 800px;
-}
-
-.ai-visualization {
-    position: relative;
-    width: 800px;
-    height: 800px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-.ai-visualization.expanded {
-    cursor: default;
-}
-
-.ai-visualization.expanded .orbit-ring {
-    animation-play-state: paused;
-}
-
-.ai-visualization.expanded .core-sphere {
-    box-shadow:
-        0 0 100px rgba(196, 181, 214, 0.3),
-        inset 0 0 40px rgba(255, 255, 255, 0.05);
-}
-
-/* Orbit Rings */
-.orbit-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid var(--color-text-tertiary);
-    opacity: 0.3;
-}
-
-.orbit-1 {
-    width: 600px;
-    height: 600px;
-    animation: rotate 60s linear infinite;
-    filter: blur(2px);
-    opacity: 0.15;
-}
-
-.orbit-2 {
-    width: 480px;
-    height: 480px;
-    animation: rotate 45s linear infinite reverse;
-    opacity: 0.2;
-}
-
-.orbit-3 {
-    width: 360px;
-    height: 360px;
-    animation: rotate 35s linear infinite;
-    opacity: 0.25;
-}
-
-.orbit-4 {
-    width: 240px;
-    height: 240px;
-    animation: rotate 25s linear infinite reverse;
-    border-color: var(--color-accent-lavender);
-    opacity: 0.3;
-    filter: blur(0.5px);
-}
-
-/* Core Sphere */
-.core-sphere {
-    position: relative;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-bg-hover) 0%, var(--color-bg-primary) 100%);
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow:
-        0 0 60px rgba(196, 181, 214, 0.1),
-        inset 0 0 40px rgba(255, 255, 255, 0.03);
-}
-
-.core-glow {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(196, 181, 214, 0.2) 0%, transparent 70%);
-    animation: pulse 2s ease-in-out infinite;
-}
-
 /* Responsive */
 @media (max-width: 1024px) {
     .hero-content {
@@ -208,45 +108,22 @@
     }
 
     .hero-right {
-        height: 600px;
-    }
-
-    .ai-visualization {
-        width: 600px;
-        height: 600px;
-    }
-
-    .orbit-1 {
-        width: 450px;
-        height: 450px;
-    }
-
-    .orbit-2 {
-        width: 360px;
-        height: 360px;
-    }
-
-    .orbit-3 {
-        width: 270px;
-        height: 270px;
-    }
-
-    .orbit-4 {
-        width: 180px;
-        height: 180px;
+        height: auto;
     }
 }
 
 @media (max-width: 768px) {
     .hero {
-        min-height: auto;
-        padding: 100px var(--space-md) var(--space-2xl) var(--space-md);
+        min-height: 100vh;
+        padding: 80px var(--space-md) var(--space-2xl) var(--space-md);
+        align-items: center;
     }
 
     .hero-content {
         display: flex;
         flex-direction: column;
-        gap: var(--space-lg);
+        gap: 0;
+        align-items: center;
     }
 
     .hero-left {
@@ -257,8 +134,8 @@
 
     .hero-right {
         order: 2;
-        height: 350px;
-        margin: var(--space-md) 0;
+        height: 280px;
+        margin: 0;
     }
 
     .hero-bottom {
@@ -289,88 +166,11 @@
         width: 100%;
         justify-content: center;
     }
-
-    .ai-visualization {
-        width: 350px;
-        height: 350px;
-    }
-
-    .orbit-1 {
-        width: 280px;
-        height: 280px;
-    }
-
-    .orbit-2 {
-        width: 220px;
-        height: 220px;
-    }
-
-    .orbit-3 {
-        width: 160px;
-        height: 160px;
-    }
-
-    .orbit-4 {
-        width: 110px;
-        height: 110px;
-    }
-
-    .core-sphere {
-        width: 110px;
-        height: 110px;
-    }
-
-    .core-glow {
-        width: 70px;
-        height: 70px;
-    }
-
-    /* Tech Cards Mobile - Tablet */
-    .tech-card {
-        width: 140px;
-        padding: var(--space-sm);
-    }
-
-    .card-icon {
-        font-size: 14px;
-    }
-
-    .tech-card h3 {
-        font-size: 13px;
-    }
-
-    .tech-card p {
-        font-size: 10px;
-    }
-
-    .tech-card.top-left {
-        top: -30%;
-        left: -35%;
-    }
-
-    .tech-card.top-right {
-        top: -30%;
-        right: -35%;
-    }
-
-    .tech-card.bottom-left {
-        bottom: -30%;
-        left: -35%;
-    }
-
-    .tech-card.bottom-right {
-        bottom: -30%;
-        right: -35%;
-    }
-
-    .connector-line {
-        width: 70px;
-    }
 }
 
 @media (max-width: 480px) {
     .hero {
-        padding: 90px var(--space-sm) var(--space-xl) var(--space-sm);
+        padding: 70px var(--space-sm) var(--space-xl) var(--space-sm);
     }
 
     .hero-left h1 {
@@ -382,230 +182,8 @@
     }
 
     .hero-right {
-        height: 300px;
-        margin: var(--space-md) 0;
-    }
-
-    .ai-visualization {
-        width: 300px;
-        height: 300px;
-    }
-
-    .orbit-1 {
-        width: 240px;
-        height: 240px;
-    }
-
-    .orbit-2 {
-        width: 180px;
-        height: 180px;
-    }
-
-    .orbit-3 {
-        width: 140px;
-        height: 140px;
-    }
-
-    .orbit-4 {
-        width: 100px;
-        height: 100px;
-    }
-
-    .core-sphere {
-        width: 100px;
-        height: 100px;
-    }
-
-    .core-glow {
-        width: 60px;
-        height: 60px;
-    }
-
-    /* Tech Cards Mobile - Small */
-    .tech-card {
-        width: 100px;
-        padding: 8px 6px;
-    }
-
-    .card-icon {
-        font-size: 12px;
-        margin-bottom: 2px;
-    }
-
-    .tech-card h3 {
-        font-size: 11px;
-    }
-
-    .tech-card p {
-        font-size: 8px;
-    }
-
-    .tech-card.top-left {
-        top: -15% !important;
-        left: -15% !important;
-    }
-
-    .tech-card.top-right {
-        top: -15% !important;
-        right: -15% !important;
-    }
-
-    .tech-card.bottom-left {
-        bottom: -15% !important;
-        left: -15% !important;
-    }
-
-    .tech-card.bottom-right {
-        bottom: -15% !important;
-        right: -15% !important;
-    }
-
-    .connector-line {
-        width: 60px;
+        height: 220px;
+        margin: 0;
     }
 }
 
-/* Tech Department Cards */
-.tech-cards {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.tech-card {
-    position: absolute;
-    width: 190px;
-    padding: var(--space-md) var(--space-sm);
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 10px;
-    text-decoration: none;
-    pointer-events: all;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    animation: cardSlideIn 0.4s ease-out forwards;
-    opacity: 0;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.tech-card:hover {
-    border-color: rgba(196, 181, 214, 0.25);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    background: rgba(0, 0, 0, 0.75);
-}
-
-.card-icon {
-    font-size: 16px;
-    display: block;
-    margin-bottom: 3px;
-    line-height: 1;
-}
-
-.tech-card h3 {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-text-primary);
-    margin-bottom: 4px;
-    letter-spacing: 0.01em;
-}
-
-.tech-card p {
-    font-size: 11px;
-    line-height: 1.3;
-    color: var(--color-text-tertiary);
-    margin: 0;
-    opacity: 0.8;
-}
-
-/* Card Positions */
-.tech-card.top-left {
-    top: 8%;
-    left: 5%;
-    animation-delay: 0.05s;
-}
-
-.tech-card.top-right {
-    top: 8%;
-    right: 5%;
-    animation-delay: 0.1s;
-}
-
-.tech-card.bottom-left {
-    bottom: 8%;
-    left: 5%;
-    animation-delay: 0.15s;
-}
-
-.tech-card.bottom-right {
-    bottom: 8%;
-    right: 5%;
-    animation-delay: 0.2s;
-}
-
-/* Connecting Lines */
-.connector-line {
-    position: absolute;
-    background: linear-gradient(90deg, transparent, rgba(196, 181, 214, 0.12), transparent);
-    height: 1px;
-    animation: lineExpand 0.5s ease-out forwards;
-    transform-origin: center;
-}
-
-.line-top-left {
-    top: 38%;
-    left: 35%;
-    width: 70px;
-    transform: rotate(-45deg);
-    animation-delay: 0.05s;
-}
-
-.line-top-right {
-    top: 38%;
-    right: 35%;
-    width: 70px;
-    transform: rotate(45deg);
-    animation-delay: 0.1s;
-}
-
-.line-bottom-left {
-    bottom: 38%;
-    left: 35%;
-    width: 70px;
-    transform: rotate(45deg);
-    animation-delay: 0.15s;
-}
-
-.line-bottom-right {
-    bottom: 38%;
-    right: 35%;
-    width: 70px;
-    transform: rotate(-45deg);
-    animation-delay: 0.2s;
-}
-
-/* Animations */
-@keyframes cardSlideIn {
-    from {
-        opacity: 0;
-        transform: scale(0.8) translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-@keyframes lineExpand {
-    from {
-        opacity: 0;
-        transform: scaleX(0);
-    }
-    to {
-        opacity: 1;
-        transform: scaleX(1);
-    }
-}

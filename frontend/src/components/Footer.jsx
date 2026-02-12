@@ -9,9 +9,7 @@ const Footer = () => {
         const updatePowerState = () => {
             if (!footerRef.current) return;
             const rect = footerRef.current.getBoundingClientRect();
-            const core = document.querySelector('.intelligence-core');
-            const coreRect = core?.getBoundingClientRect();
-            const center = coreRect ? coreRect.top + coreRect.height / 2 : window.innerHeight * 0.5;
+            const center = window.innerHeight * 0.5;
             const inView = rect.top <= center && rect.bottom >= center;
 
             if (inView) {

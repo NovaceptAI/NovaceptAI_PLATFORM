@@ -1,12 +1,10 @@
 import React from 'react';
 import './Hero.css';
-import IntelligenceCore from './IntelligenceCore';
 import TerminalScreen from './TerminalScreen';
 
 const Hero = () => {
     return (
         <section className="hero hero-section">
-            <IntelligenceCore />
             <TerminalScreen />
             
             <div className="hero-background">
@@ -21,7 +19,7 @@ const Hero = () => {
                     </div>
 
                     <div className="hero-right">
-                        {/* Core is now fixed globally */}
+                        {/* Core floats freely as a wandering ball */}
                     </div>
 
                     <div className="hero-bottom animate-in">

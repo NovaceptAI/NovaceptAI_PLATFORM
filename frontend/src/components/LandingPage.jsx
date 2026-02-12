@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
+import IntelligenceCore from './IntelligenceCore';
 import WhatYouCanDo from './WhatYouCanDo';
 import AIEngines from './AIEngines';
 const HowItWorks = React.lazy(() => import('./HowItWorks'));
@@ -34,6 +35,7 @@ const LandingPage = () => {
 
     return (
         <div className="landing-page">
+            <IntelligenceCore />
             <Navbar />
             <Hero />
             <WhatYouCanDo />
