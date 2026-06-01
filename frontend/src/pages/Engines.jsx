@@ -259,96 +259,56 @@ const Engines = () => {
 
             <header className="engines-hero" id="engines">
                 <div className="container engines-hero-content">
-                    <div className="eyebrow">NovaLab Engines</div>
-                    <h1>Engines are core intelligence systems that perform structured reasoning within a specific domain.</h1>
-                    <p className="text-large">
-                        They combine knowledge, context, constraints, and logic to produce consistent, explainable outcomes.
-                    </p>
-                    <HeroSchematic />
+                    <div className="engines-hero-layout">
+                        <div className="engines-hero-text">
+                            <div className="eyebrow">NovaLab Engines</div>
+                            <h1>Engines are core intelligence systems that perform structured reasoning within a specific domain.</h1>
+                            <p className="text-large">
+                                They combine knowledge, context, constraints, and logic to produce consistent, explainable outcomes.
+                            </p>
+                        </div>
+                        <div className="engines-hero-schematic">
+                            <HeroSchematic />
+                        </div>
+                    </div>
                 </div>
             </header>
 
-            <section className="section systems-overview">
-                <div className="container systems-grid">
-                    <div className="systems-text">
-                        <div className="eyebrow">Systems-first overview</div>
-                        <h2>A shared cognitive framework anchors every engine.</h2>
-                        <p>
-                            The framework defines how NovaLab holds context, grounds knowledge, reasons with structure,
-                            coordinates tasks, and learns from outcomes. Engines are vertical expressions of that shared
-                            logic, not independent tools.
-                        </p>
-                    </div>
-                    <div className="systems-diagram" aria-hidden="true">
-                        {/* Engine columns — rise from the foundation */}
-                        <div className="diagram-engine-row">
-                            {enginesData.map((engine) => (
-                                <div key={engine.name} className="diagram-engine-col" style={{ '--engine-color': engineColors[engine.name] }}>
-                                    <div className="diagram-engine-bar" />
-                                    <span className="diagram-engine-name">{engine.name}</span>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Connector bridge */}
-                        <div className="diagram-bridge">
-                            <span className="bridge-label">shared foundation</span>
-                        </div>
-
-                        {/* Framework layers — horizontal foundation */}
-                        <div className="diagram-foundation">
-                            {frameworkLayers.map((layer, i) => (
-                                <div key={layer.name} className="diagram-layer" style={{ '--layer-i': i }}>
-                                    <span className="diagram-layer-name">{layer.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section className="section framework-section">
                 <div className="container">
-                    <div className="section-title">
-                        <div className="eyebrow">Shared Cognitive Framework</div>
-                        <h2>Horizontal layers used by every engine</h2>
-                        <p>
-                            These layers maintain persistent state, grounded knowledge, structured reasoning,
-                            task coordination, and learning. They are not engines themselves.
-                        </p>
+                    <div className="hero-framework">
+                        <div className="section-title">
+                            <div className="eyebrow">Shared Cognitive Framework</div>
+                            <h2>Horizontal layers used by every engine, and how they become domain intelligence</h2>
+                            <p>
+                                The framework defines how NovaLab holds context, grounds knowledge, reasons with structure,
+                                coordinates tasks, and learns from outcomes. Engines are vertical expressions of that shared
+                                logic, not independent tools. Select a domain engine below to see that same layer stack
+                                specialize without losing coherence.
+                            </p>
+                        </div>
                     </div>
-                    <div className="fw-layers">
-                        {frameworkLayers.map((layer, i) => (
-                            <div key={layer.name} className="fw-layer" style={{ '--fw-i': i }}>
-                                <div className="fw-layer-index">{String(i + 1).padStart(2, '0')}</div>
-                                <div className="fw-layer-content">
-                                    <h3 className="fw-layer-name">{layer.name}</h3>
-                                    <p className="fw-layer-desc">{layer.description}</p>
-                                </div>
-                                <div className="fw-layer-line" />
-                                {i < frameworkLayers.length - 1 && (
-                                    <div className="fw-layer-connector">
-                                        <span className="fw-connector-dot" />
-                                        <span className="fw-connector-stem" />
-                                        <span className="fw-connector-dot" />
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
 
-            <section className="section engines-section">
-                <div className="container">
-                    <div className="section-title">
-                        <div className="eyebrow">Domain Engines</div>
-                        <h2>Vertical intelligence systems built on the framework</h2>
-                        <p>
-                            Engines are composable and govern reasoning within domain constraints. Expand each engine
-                            to view its reasoning focus, evaluation logic, and example domains.
-                        </p>
-                    </div>
+                    <div className="engines-section merged-into-framework">
+                        <div className="framework-engine-bridge" aria-hidden="true">
+                            <div className="bridge-header">
+                                <span>Shared Framework</span>
+                                <span className="bridge-active-engine">
+                                    Active Domain: <strong>{activeEngine.name}</strong>
+                                </span>
+                            </div>
+                            <div className="bridge-top-layers">
+                                {frameworkLayers.map((layer, i) => (
+                                    <span key={`bridge-${layer.name}`} className="bridge-layer-chip">
+                                        {String(i + 1).padStart(2, '0')} {layer.name}
+                                    </span>
+                                ))}
+                            </div>
+                            <div className="bridge-flow">
+                                <span className="bridge-beam" />
+                                <span className="bridge-pulse" style={{ '--engine-color': engineColors[activeEngine.name] }} />
+                            </div>
+                        </div>
 
                     <div className="engines-layout">
                         <div className="engines-list" role="tablist" aria-label="NovaLab Engines">
@@ -416,6 +376,7 @@ const Engines = () => {
                             ))}
                         </div>
                     </details>
+                    </div>
                 </div>
             </section>
 

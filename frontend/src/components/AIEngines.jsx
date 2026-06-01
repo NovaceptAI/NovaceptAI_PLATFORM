@@ -64,6 +64,7 @@ const domainEngines = [
 
 const AIEngines = () => {
     const sectionRef = useRef(null);
+    const rafRef = useRef(null);
     const [isPowered, setIsPowered] = useState(false);
     const [flippedCards, setFlippedCards] = useState(new Set());
 
@@ -71,7 +72,19 @@ const AIEngines = () => {
         const updatePowerState = () => {
             if (!sectionRef.current) return;
             const rect = sectionRef.current.getBoundingClientRect();
-            const inView = rect.top <= window.innerHeight * 0.6 && rect.bottom >= window.innerHeight * 0.4;
+
+            const coreWrapper = document.querySelector('.intelligence-core-wrapper');
+            let inView = false;
+
+            if (coreWrapper) {
+                const coreRect = coreWrapper.getBoundingClientRect();
+                const coreX = coreRect.left;
+                const coreY = coreRect.top;
+                inView = coreX >= rect.left && coreX <= rect.right && coreY >= rect.top && coreY <= rect.bottom;
+            } else {
+                // Fallback only if core is temporarily unavailable in DOM.
+                inView = rect.top <= window.innerHeight * 0.5 && rect.bottom >= window.innerHeight * 0.5;
+            }
 
             setIsPowered(inView);
 
@@ -82,13 +95,19 @@ const AIEngines = () => {
             }
         };
 
+        const tick = () => {
+            updatePowerState();
+            rafRef.current = window.requestAnimationFrame(tick);
+        };
+
         window.addEventListener('scroll', updatePowerState, { passive: true });
         window.addEventListener('resize', updatePowerState);
-        updatePowerState();
+        tick();
 
         return () => {
             window.removeEventListener('scroll', updatePowerState);
             window.removeEventListener('resize', updatePowerState);
+            if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
             document.body.classList.remove('ai-engines-active');
         };
     }, []);

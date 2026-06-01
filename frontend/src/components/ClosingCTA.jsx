@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './ClosingCTA.css';
 
 const ClosingCTA = () => {
@@ -39,7 +40,7 @@ const ClosingCTA = () => {
                     </p>
 
                     <div className="cta-buttons">
-                        <a href="#platforms" className="btn btn-primary">Explore Platforms</a>
+                        <Link to="/platforms" className="btn btn-primary">Explore Platforms</Link>
                         <a href="#engines" className="btn btn-secondary">View the Architecture</a>
                     </div>
                 </div>

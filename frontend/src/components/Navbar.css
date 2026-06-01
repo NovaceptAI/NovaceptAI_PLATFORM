@@ -13,9 +13,18 @@
     padding: var(--space-md) var(--space-md);
 }
 
-.navbar-pill {
-    max-width: 1000px;
+/* Centers the pill + standalone CTA as one group, with a gap between them */
+.navbar-inner {
+    max-width: 1100px;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.navbar-pill {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -102,8 +111,30 @@
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
 }
 
-/* Hide mobile CTA on desktop */
-.navbar-cta-mobile {
+/* Text-style auth link sitting just before the primary CTA */
+.navbar-signin {
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.navbar-signin:hover {
+    color: var(--color-text-primary);
+}
+
+@media (max-width: 768px) {
+    .navbar-signin {
+        display: none;
+    }
+}
+
+/* Hide mobile-only items on desktop (the desktop auth link is .navbar-signin) */
+.navbar-cta-mobile,
+.navbar-auth-mobile {
     display: none;
 }
 
@@ -176,6 +207,10 @@
 
     .navbar-cta {
         display: none;
+    }
+
+    .navbar-auth-mobile {
+        display: block;
     }
 
     .navbar-cta-mobile {

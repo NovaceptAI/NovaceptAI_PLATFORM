@@ -7,7 +7,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 2;
+    z-index: 40;
     pointer-events: none;
     will-change: transform;
 }
@@ -83,6 +83,10 @@
     transform: translate(-50%, -50%);
     pointer-events: all;
     cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 2;
 }
 
 /* Core sphere */
@@ -171,6 +175,98 @@
     border-bottom: 1px solid rgba(196, 181, 214, 0.3);
 }
 
+/* ---- Floating cloud Q&A ---- */
+.core-cloud {
+    position: absolute;
+    right: 38px;
+    left: auto;
+    top: -170px;
+    width: min(260px, 78vw);
+    min-height: 110px;
+    max-height: 220px;
+    overflow: hidden;
+    pointer-events: all;
+    border-radius: 16px;
+    border: 1px solid rgba(196, 181, 214, 0.35);
+    background: rgba(13, 15, 23, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 10px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 8px;
+    transition: width 0.3s ease, max-height 0.3s ease, transform 0.3s ease;
+    transform-origin: bottom right;
+    pointer-events: auto;
+    z-index: 6;
+}
+
+.core-cloud::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 16px;
+    left: auto;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    border-right: 1px solid rgba(196, 181, 214, 0.35);
+    border-bottom: 1px solid rgba(196, 181, 214, 0.35);
+    background: rgba(13, 15, 23, 0.88);
+}
+
+.core-cloud.expanded {
+    width: min(320px, 88vw);
+    max-height: 320px;
+}
+
+.core-cloud-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.core-cloud-form input {
+    border: 1px solid rgba(196, 181, 214, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 9px;
+    color: var(--color-text-primary);
+    padding: 7px 9px;
+    font-size: 12px;
+    pointer-events: auto;
+    min-width: 0;
+}
+
+.core-cloud-form button {
+    border: 1px solid rgba(196, 181, 214, 0.3);
+    background: rgba(196, 181, 214, 0.16);
+    color: rgba(242, 240, 249, 0.95);
+    border-radius: 9px;
+    padding: 0 10px;
+    font-size: 12px;
+    cursor: pointer;
+    pointer-events: auto;
+    min-width: 42px;
+    white-space: nowrap;
+}
+
+.core-cloud-answer {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    overflow-y: auto;
+    max-height: 180px;
+    padding-right: 4px;
+}
+
+.core-cloud-link {
+    font-size: 11px;
+    color: rgba(196, 181, 214, 0.88);
+    text-decoration: none;
+    pointer-events: auto;
+}
+
 /* ---- Animations ---- */
 @keyframes core-breathe {
     0%, 100% {
@@ -222,6 +318,18 @@
         font-size: 11px;
         padding: 4px 12px;
     }
+
+    .core-cloud {
+        top: -156px;
+        right: 30px;
+        width: min(220px, 74vw);
+        min-height: 102px;
+    }
+
+    .core-cloud.expanded {
+        width: min(260px, 84vw);
+        max-height: 280px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -237,6 +345,34 @@
         top: -32px;
         font-size: 10px;
         padding: 4px 10px;
+    }
+
+    .core-cloud {
+        top: -144px;
+        right: 24px;
+        width: min(200px, 70vw);
+        min-height: 96px;
+        padding: 8px;
+    }
+
+    .core-cloud.expanded {
+        width: min(228px, 82vw);
+        max-height: 250px;
+    }
+
+    .core-cloud-form input {
+        font-size: 11px;
+    }
+
+    .core-cloud-form button {
+        min-width: 40px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .core-cloud-answer {
+        font-size: 11px;
+        max-height: 130px;
     }
 }
 

@@ -6,6 +6,7 @@ After=network.target
 User=ubuntu
 Group=www-data
 WorkingDirectory=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend
+EnvironmentFile=-/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/.env
 Environment="PATH=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/myenv/bin"
 ExecStart=/home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/myenv/bin/gunicorn \
     --config /home/ubuntu/.gemini/antigravity/scratch/NovaceptAI_PLATFORM/backend/gunicorn_config.py \

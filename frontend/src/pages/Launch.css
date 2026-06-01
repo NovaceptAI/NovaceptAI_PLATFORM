@@ -1,0 +1,66 @@
+.early-access-hero {
+    padding: 180px 0 120px;
+}
+
+.early-access-content {
+    max-width: 720px;
+    text-align: center;
+}
+
+.early-access-content h1 {
+    margin-bottom: var(--space-sm);
+}
+
+.early-access-subline {
+    color: rgba(240, 240, 250, 0.76);
+    margin-bottom: var(--space-xl);
+}
+
+.early-access-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    margin: 0 auto;
+    max-width: 480px;
+}
+
+.early-access-form input {
+    width: 100%;
+    border: 1px solid rgba(196, 181, 214, 0.28);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-primary);
+    padding: 13px 14px;
+    font-size: 15px;
+}
+
+.early-access-form input::placeholder {
+    color: rgba(210, 210, 226, 0.55);
+}
+
+.early-access-form button {
+    justify-content: center;
+}
+
+.early-access-status {
+    margin-top: var(--space-sm);
+    font-size: 14px;
+}
+
+.early-access-status.success {
+    color: #8ff0c5;
+}
+
+.early-access-status.error {
+    color: #ff9fa5;
+}
+
+@media (max-width: 768px) {
+    .early-access-hero {
+        padding: 130px 0 80px;
+    }
+
+    .early-access-content {
+        padding: 0 var(--space-md);
+    }
+}
